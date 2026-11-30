@@ -45,4 +45,31 @@ describe('real DXF worker integration', () => {
     expect(result.payload.entities[0].layer).toBe(layer);
   });
 
+  it('preserves closed survey polyline vertices and negative-coordinate extents', () => {
+    const result = parse('0\nLWPOLYLINE\n8\nBoundary\n90\n3\n70\n1\n10\n-20\n20\n-10\n10\n15\n20\n-10\n10\n0\n20\n25\n');
+    expect(result.type).toBe('result');
+    expect(result.payload.entityCount).toBe(1);
+    expect(result.payload.entities[0]).toMatchObject({
+      type: 'LWPOLYLINE', layer: 'Boundary', closed: true,
+      vertices: [{ x: -20, y: -10 }, { x: 15, y: -10 }, { x: 0, y: 25 }],
+    });
+    expect(result.payload.bounds).toEqual({ minX: -20, minY: -10, maxX: 15, maxY: 25 });
+  });
+  it('counts mixed entities on shared layers without losing combined extents', () => {
+    const result = parse('0\nLINE\n8\nSurvey\n10\n-12\n20\n4\n11\n30\n21\n18\n0\nCIRCLE\n8\nSurvey\n10\n10\n20\n20\n40\n5\n');
+    expect(result.type).toBe('result');
+    expect(result.payload.entityCount).toBe(2);
+    expect(result.payload.layers).toEqual([expect.objectContaining({ name: 'Survey', entityCount: 2 })]);
+    expect(result.payload.bounds).toEqual({ minX: -12, minY: 4, maxX: 30, maxY: 25 });
+  });
+  it('reports malformed worker input once and accepts a subsequent valid drawing', () => {
+    worker.postMessage.mockClear();
+    worker.onmessage({ data: { fileName: 'broken.dxf', text: null } });
+    expect(worker.postMessage).toHaveBeenCalledTimes(1);
+    expect(worker.postMessage.mock.calls[0][0]).toEqual({ type: 'error', message: expect.any(String) });
+    const result = parse('0\nLINE\n8\nRecovered\n10\n1\n20\n2\n11\n3\n21\n4\n');
+    expect(result.type).toBe('result');
+    expect(result.payload.bounds).toEqual({ minX: 1, minY: 2, maxX: 3, maxY: 4 });
+  });
+
 });

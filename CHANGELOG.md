@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.4.6] - 2026-11-30
+
+### Added
+- Real-parser worker integration coverage for closed survey polylines, combined line/circle layer counts and extents, and error-message recovery on the next drawing.
+
+### Validation
+- Nine worker tests, TypeScript check and production build; no runtime or dependency graph changes.
+
+### Upgrade Notes
+- None.
+
 ## [1.4.5] - 2026-11-23
 
 ### Changed
