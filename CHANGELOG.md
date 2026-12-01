@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.7] - 2026-12-01
+
+### Changed
+- Update Tailwind CSS and its Vite plugin to 4.3.5.
+- Pin compatible Tailwind node-tooling dependencies enhanced-resolve 5.27.0 and source-map-js 1.2.4 so all new/upgraded exact versions satisfy the seven-day publication gate.
+
+### Validation
+- Frozen install, TypeScript, nine real-parser worker tests, production build and full/production audits.
+
+### Upgrade Notes
+- None. Scoped transitive pins should be re-evaluated in future maintenance.
+
 ## [1.4.6] - 2026-11-30
 
 ### Added
