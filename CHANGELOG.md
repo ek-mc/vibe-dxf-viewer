@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.8] - 2026-12-03
+
+### Changed
+- Update active React TypeScript definitions to @types/react 19.3.3 and resolved csstype 3.2.4; both exact versions satisfy the seven-day publication gate.
+
+### Validation
+- Frozen install with lifecycle scripts disabled, TypeScript check, nine real-parser worker tests, production build and full/production audits.
+- Browser JavaScript/CSS assets are byte-identical to baseline; no runtime dependency changes. No separate lint script exists; TypeScript check is the available static validation, not a claimed lint run.
+
+### Upgrade Notes
+- None. Development-only type definitions; no application behavior change intended.
+
 ## [1.4.7] - 2026-12-01
 
 ### Changed
