@@ -72,4 +72,20 @@ describe('real DXF worker integration', () => {
     expect(result.payload.bounds).toEqual({ minX: 1, minY: 2, maxX: 3, maxY: 4 });
   });
 
+  it('does not leak layers, entities or bounds between successive drawings', () => {
+    const first = parse('0\nCIRCLE\n8\nOldSurvey\n10\n1000\n20\n2000\n40\n50\n');
+    expect(first.payload.bounds).toEqual({ minX: 950, minY: 1950, maxX: 1050, maxY: 2050 });
+    const second = parse('0\nLINE\n8\nNewSurvey\n10\n8\n20\n9\n11\n-4\n21\n-6\n');
+    expect(second.type).toBe('result');
+    expect(second.payload.entityCount).toBe(1);
+    expect(second.payload.entities).toHaveLength(1);
+    expect(second.payload.entities[0]).toMatchObject({ type: 'LINE', layer: 'NewSurvey' });
+    expect(second.payload.layers).toEqual([expect.objectContaining({ name: 'NewSurvey', entityCount: 1 })]);
+    expect(second.payload.bounds).toEqual({ minX: -4, minY: -6, maxX: 8, maxY: 9 });
+    const empty = parse('');
+    expect(empty.payload.entities).toEqual([]);
+    expect(empty.payload.layers).toEqual([]);
+    expect(empty.payload.bounds).toEqual({ minX: 0, minY: 0, maxX: 100, maxY: 100 });
+  });
+
 });
