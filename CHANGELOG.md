@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.9] - 2026-12-13
+
+### Added
+- Real-parser worker regression test for successive drawing isolation: layers, entity counts and bounds reset, including reversed line endpoints and a final empty drawing.
+
+### Validation
+- Frozen install with scripts disabled, TypeScript check, ten real-parser integration tests, production build and full/production security audits. No separate lint script exists.
+- No dependency or runtime source changes; seven-day dependency age gate is not applicable.
+
+### Upgrade Notes
+- None. Test-only maintenance.
+
 ## [1.4.8] - 2026-12-03
 
 ### Changed
