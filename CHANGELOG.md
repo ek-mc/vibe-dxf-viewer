@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.4.10] - 2026-12-17
+
+### Fixed
+- Update active development-server Vite 7.3.7 to 7.3.8 for GHSA-p4f5-76q4-ffq7 (network-exposed dev-server code injection); the configured dev server uses host: true. Static production exploitability is not claimed.
+- Pin Babel tooling semver 6.3.1 to compatible 6.3.2 for GHSA-rfgr-cjwv-66j6.
+
+### Added
+- Real Vite virtual-module injection parsing/canary regression and Babel-resolved semver long-input/compatible-range checks, executed in both CI workflows.
+
+### Validation
+- Frozen scripts-disabled install, TypeScript check, ten real-parser worker tests, tooling security checks, production build and full/production audits (zero findings). No separate lint script exists; TypeScript is the available static validation.
+- Both new exact versions meet the seven-day publication gate; no age exception or other transitive upgrades. Vite regression fails on baseline 7.3.7.
+
+### Upgrade Notes
+- None. No deployment configuration, runtime data, or application source changes.
+
 ## [1.4.9] - 2026-12-13
 
 ### Added

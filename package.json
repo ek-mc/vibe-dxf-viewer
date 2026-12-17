@@ -1,6 +1,6 @@
 {
   "name": "dxf-viewer",
-  "version": "1.4.9",
+  "version": "1.4.10",
   "type": "module",
   "license": "MIT",
   "scripts": {
@@ -10,7 +10,8 @@
     "preview": "vite preview --host",
     "check": "tsc --noEmit",
     "format": "prettier --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:security": "node scripts/tooling-security.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
@@ -84,7 +85,7 @@
     "tsx": "^4.23.15",
     "tw-animate-css": "^1.4.0",
     "typescript": "6.0.2",
-    "vite": "^7.3.7",
+    "vite": "7.3.8",
     "vitest": "^4.1.12"
   },
   "packageManager": "pnpm@10.4.1+sha512.c753b6c3ad7afa13af388fa6d808035a008e30ea9993f58c6663e2bc5ff21679aa834db094987129aa4d488b86df57f7b634981b2f827cdcacc698cc0cfb88af",
@@ -95,7 +96,8 @@
     "overrides": {
       "tailwindcss>nanoid": "3.3.7",
       "@tailwindcss/node>enhanced-resolve": "5.27.0",
-      "@tailwindcss/node>source-map-js": "1.2.4"
+      "@tailwindcss/node>source-map-js": "1.2.4",
+      "semver@6.3.1": "6.3.2"
     }
   }
 }

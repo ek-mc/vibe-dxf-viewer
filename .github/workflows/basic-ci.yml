@@ -27,5 +27,7 @@ jobs:
         run: pnpm check
       - name: Test DXF worker
         run: pnpm test
+      - name: Tooling security regressions
+        run: pnpm test:security
       - name: Build
         run: pnpm build
