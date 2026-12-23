@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.4.11] - 2026-12-23
+
+### Removed
+- Remove unused resizable UI scaffold and react-resizable-panels dependency. No application imports the scaffold; the DXF viewer uses its existing independent layout. This avoids an unnecessary v3-to-v4 migration proposed by PR #64.
+
+- Remove also-unused streamdown dependency, the sole dependency path to the parse5 HIGH advisory (GHSA-wp8c-jm64-5g84). Tracked source has no streamdown imports.
+
+### Upgrade Notes
+- No active UI behavior, DXF processing, deployment settings or runtime data changes.
+
+
 ## [1.4.10] - 2026-12-17
 
 ### Fixed
